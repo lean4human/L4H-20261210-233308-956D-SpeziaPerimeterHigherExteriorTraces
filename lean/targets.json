@@ -21,7 +21,7 @@
         "zh": {
           "statement": "对每个正整数 $n$，令 $M(n)$ 为如下 $n\\times n$ 矩阵\n$$\nM(n)_{ij}=\n\\begin{cases}\nij & \\text{若 } i<3 \\text{ 或 } j<3,\\\\\n2(i+j)-4 & \\text{若 } i\\ge 3 \\text{ 且 } j\\ge 3,\n\\end{cases}\n\\qquad 1\\le i,j\\le n.\n$$\n\n下式是否对每个整数 $k>2$ 都成立？\n$$\n\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^k M(n)\\right)=0.\n$$",
           "title": "Spezia 的周长矩阵高阶外幂迹猜想",
-          "value": "该猜想检验周长矩阵的特征多项式中与二阶以上外幂对应的系数是否全部为零。"
+          "value": "该猜想检验周长矩阵的特征多项式中与阶数严格大于二的外幂对应的系数是否全部为零。"
         }
       },
       "source": {
@@ -31,8 +31,8 @@
         "locator": "OEIS A330700, COMMENTS, second statement in the Conjectures block (unpaginated).",
         "path": "README.md",
         "prior_credit": "Stefano Spezia proposed the conjecture in OEIS A330700. The Trureturing project gives a Lean proof in Higher exterior traces of the perimeter matrix.",
-        "revision": "965f4a33abca85d544b3d2b2525a0448b07c138d",
-        "sha256": "ace91d7d800829a87f60db9714217617cd432a9ac45673b412e29acdd018e9e3"
+        "revision": "4e41a76d50d75d4d54e9a29b34875fb23e3ab3cf",
+        "sha256": "3bab744e32553698109ebd3a49880107b2a08a454457c346be75ab4148cfc5b0"
       },
       "state": "preparing",
       "target_digest": "0c5bacc2d4eed93c64d58a29e783481742e48ee65ab35d408dd3559f8757b295"
