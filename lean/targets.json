@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-233308-956D-SpeziaPerimeterHigherExteriorTraces",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $M(n)$ be the $n\\times n$ matrix with entries\n$$\nM(n)_{ij}=\n\\begin{cases}\nij & \\text{if } i<3 \\text{ or } j<3,\\\\\n2(i+j)-4 & \\text{if } i\\ge 3 \\text{ and } j\\ge 3,\n\\end{cases}\n\\qquad 1\\le i,j\\le n.\n$$\n\nIs the following identity true for every integer $k>2$?\n$$\n\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^k M(n)\\right)=0.\n$$",
+          "title": "Spezia’s higher exterior trace conjecture for the perimeter matrix",
+          "value": "The conjecture tests whether all characteristic polynomial coefficients associated with exterior powers above order two vanish."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $M(n)$ 为如下 $n\\times n$ 矩阵\n$$\nM(n)_{ij}=\n\\begin{cases}\nij & \\text{若 } i<3 \\text{ 或 } j<3,\\\\\n2(i+j)-4 & \\text{若 } i\\ge 3 \\text{ 且 } j\\ge 3,\n\\end{cases}\n\\qquad 1\\le i,j\\le n.\n$$\n\n下式是否对每个整数 $k>2$ 都成立？\n$$\n\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^k M(n)\\right)=0.\n$$",
+          "title": "Spezia 的周长矩阵高阶外幂迹猜想",
+          "value": "该猜想检验周长矩阵的特征多项式中与二阶以上外幂对应的系数是否全部为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "OEIS A330700, COMMENTS, second statement in the Conjectures block (unpaginated).",
+        "path": "README.md",
+        "prior_credit": "Stefano Spezia proposed the conjecture in OEIS A330700. The Trureturing project gives a Lean proof in Higher exterior traces of the perimeter matrix.",
+        "revision": "965f4a33abca85d544b3d2b2525a0448b07c138d",
+        "sha256": "ace91d7d800829a87f60db9714217617cd432a9ac45673b412e29acdd018e9e3"
+      },
+      "state": "preparing",
+      "target_digest": "0c5bacc2d4eed93c64d58a29e783481742e48ee65ab35d408dd3559f8757b295"
+    }
+  }
 }
