@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first original conjecture uses sizes greater than one. Size one under the higher-order conjecture adds only zero-dimensional exterior powers, so this extension preserves the mathematical question.",
+      "clause": "matrix-order",
+      "conclusion": "For each permitted size the scalar trace of the indicated exterior power must be zero for every allowed exterior order.",
+      "definitions": "The given size is the number of rows and columns. The finite index type has exactly that many elements and permits a one-based presentation by adding one.",
+      "dependencies": "The definitions of natural order and finite indices provide the size and indexing. No conditions on entries are assumed at this quantifier.",
+      "hypotheses": "The guard on the matrix size excludes zero. The exterior order is universally quantified with a strict lower bound of two.",
+      "nonvacuity": "A matrix of size three has an exterior power of order three with a one-element basis, giving a determinant condition.",
+      "quantifiers": "The manuscript ranges over each positive integer size and the Lean prefix universally quantifies over natural sizes with a positivity premise.",
+      "scope_and_credit": "The positive matrix size is the convention for the perimeter matrix in Spezia’s second conjecture. The sequence offset concerns the scalar sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A row or column index equal to one or two selects the product branch. When both indices equal three, the second branch supplies the entry eight.",
+      "clause": "matrix-entries",
+      "conclusion": "The resulting matrix is the literal source perimeter matrix whose exterior traces are asserted to vanish.",
+      "definitions": "The product uses the shifted indices as complex numbers. In the other branch the complex entry is twice the sum of the shifted indices minus four.",
+      "dependencies": "The target constructs the entries using finite indices, natural comparison and complex arithmetic from Mathlib.",
+      "hypotheses": "The comparison uses natural shifted indices. When neither index is less than three, both indices are at least three.",
+      "nonvacuity": "At size three the first row uses the product branch and the entry in row three and column three uses the second branch.",
+      "quantifiers": "For each positive size, the entry function applies to every row and column of the finite index type.",
+      "scope_and_credit": "The first conjecture in Spezia’s block supplies these entries for both items. The matrix definition is used by the higher-order assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When exterior order equals the positive size and is greater than two, the trace is the full determinant. At larger orders the trace is an empty sum.",
+      "clause": "exterior-trace",
+      "conclusion": "The trace sums the determinants of principal minors, each computed with the same subset enumeration on rows and columns, so simultaneous reordering does not change the determinant. This trace of the exterior endomorphism is asserted to equal complex zero.",
+      "definitions": "A row or column of the compound matrix is a subset of the finite index type of the stipulated cardinality. The order embedding enumerates it using the chosen linear order. Diagonal minors use the same ordering on rows and columns.",
+      "dependencies": "Mathlib supplies the finite index type, ordered subset embeddings, determinants and trace. The compound matrix represents the exterior power in the induced ordered basis.",
+      "hypotheses": "There is no upper bound on the exterior order and no matrix rank, factorization or spectral hypothesis.",
+      "nonvacuity": "For size three and order three the full-index subset exists and the assertion tests a specific determinant.",
+      "quantifiers": "The assertion covers all positive matrix sizes and every natural exterior order strictly greater than two.",
+      "scope_and_credit": "Spezia’s second source item asserts this equality. The fixed Trureturing theorem proves that assertion for its full range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Whenever the exterior order exceeds the size there are no subsets of the stipulated cardinality. At order equal to the size there is exactly one subset.",
+      "clause": "empty-exterior-space",
+      "conclusion": "There are no subsets of that cardinality. The trace sums over the empty type and is zero, as for the zero-dimensional exterior space.",
+      "definitions": "The chosen exterior basis corresponds to subsets of the row index type whose cardinality is the exterior order.",
+      "dependencies": "Finite subset cardinality bounds and the empty sum convention explain this case within the standard trace definition.",
+      "hypotheses": "For the boundary convention, the exterior order exceeds the cardinality of the row index type.",
+      "nonvacuity": "The manuscript includes sizes at least three and exterior orders between three and the size, for which the exterior basis has elements.",
+      "quantifiers": "The same natural order variable ranges over every order greater than two, including orders larger than the positive matrix size.",
+      "scope_and_credit": "The zero-dimensional case expresses the standard exterior-power convention in the formalization of Spezia’s higher-order conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e86c2f0acffc6d5137a401b57a9d182d18cff80b7b28feb8d2170be89a8bd510",
+  "repository": "lean4human/L4H-20261210-233308-956D-SpeziaPerimeterHigherExteriorTraces",
+  "reviewer_operation": "site-review-uD-DrQl6rgPVaRNcor77RHm62rdOCdSJ0gGWVmPbjvQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the complete second conjecture of OEIS A330700, COMMENTS, and includes both entry formulas from the first conjecture. The source first considers sizes greater than one. The positive-size convention also includes size one, where every admissible exterior power is zero-dimensional. The Lean target retains the strict exterior-order bound, both branches of the matrix definition, and equality of the trace to zero, including all orders greater than the dimension. The first conjecture independently compares the absolute second exterior trace with the scalar sequence in the entry heading.",
+  "source_digest": "3bab744e32553698109ebd3a49880107b2a08a454457c346be75ab4148cfc5b0",
+  "target_id": "proposition"
+}
