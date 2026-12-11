@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $M(n)$ be the $n\\times n$ matrix with entries",
+      "id": "matrix-order",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n → ∀ (k : ℕ), 2 < k →\n    let M : Matrix (Fin n) (Fin n) ℂ := fun i j =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM(n)_{ij}=\n\\begin{cases}\nij & \\text{if } i<3 \\text{ or } j<3,\\\\\n2(i+j)-4 & \\text{if } i\\ge 3 \\text{ and } j\\ge 3,\n\\end{cases}\n\\qquad 1\\le i,j\\le n.\n$$",
+      "id": "matrix-entries",
+      "lean_fragment": "    let M : Matrix (Fin n) (Fin n) ℂ := fun i j =>\n      if i.val + 1 < 3 ∨ j.val + 1 < 3 then\n        ((i.val : ℂ) + 1) * ((j.val : ℂ) + 1)\n      else\n        2 * (((i.val : ℂ) + 1) + ((j.val : ℂ) + 1)) - 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following identity true for every integer $k>2$?\n$$\n\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^k M(n)\\right)=0.\n$$",
+      "id": "exterior-trace",
+      "lean_fragment": "    Matrix.trace\n      (fun S T : {S : Finset (Fin n) // S.card = k} =>\n        letI : LinearOrder (Fin n) := by\n          classical\n          exact linearOrderOfSTO WellOrderingRel\n        @Matrix.det (Fin k) _ _ ℂ _\n          (M.submatrix (fun i => S.1.orderEmbOfFin S.2 i)\n            (fun j => T.1.orderEmbOfFin T.2 j))) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use one-based indices and regard $M(n)$ as an endomorphism of $\\mathbb{C}^n$. For $k>n$, the exterior power acts on the zero-dimensional space and its trace is zero.",
+      "id": "empty-exterior-space",
+      "lean_fragment": "    Matrix.trace\n      (fun S T : {S : Finset (Fin n) // S.card = k} =>\n        letI : LinearOrder (Fin n) := by\n          classical\n          exact linearOrderOfSTO WellOrderingRel\n        @Matrix.det (Fin k) _ _ ℂ _\n          (M.submatrix (fun i => S.1.orderEmbOfFin S.2 i)\n            (fun j => T.1.orderEmbOfFin T.2 j))) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e41a76d50d75d4d54e9a29b34875fb23e3ab3cf",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the original vanishing claim using the trace of the matrix of ordered minors. The two entry formulas, the positive matrix size and all exterior orders strictly greater than two are included.",
+      "credit": "Stefano Spezia is credited for the conjecture in the second item of the Conjectures block of OEIS A330700. The Trureturing contributors give a Lean proof in Higher exterior traces of the perimeter matrix.",
+      "motivation": "The conjecture asks whether all exterior traces of orders strictly greater than two vanish for the perimeter matrix. Such traces determine the corresponding coefficients of the characteristic polynomial up to sign.",
+      "statement": "For each positive integer $n$, let $M(n)$ be the $n\\times n$ matrix with entries\n$$\nM(n)_{ij}=\n\\begin{cases}\nij & \\text{if } i<3 \\text{ or } j<3,\\\\\n2(i+j)-4 & \\text{if } i\\ge 3 \\text{ and } j\\ge 3,\n\\end{cases}\n\\qquad 1\\le i,j\\le n.\n$$\n\nIs the following identity true for every integer $k>2$?\n$$\n\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^k M(n)\\right)=0.\n$$",
+      "title": "Spezia’s higher exterior trace conjecture for the perimeter matrix"
+    },
+    "zh": {
+      "contribution": "Lean 目标用有序子式矩阵的迹表达原文的消失猜想，保留矩阵条目的两个分支、正整数阶数和全部严格大于二的外幂阶数。",
+      "credit": "OEIS A330700 的猜想段第二条由 Stefano Spezia 提出。Trureturing 贡献者在周长矩阵的高阶外幂迹条目中给出了 Lean 证明。",
+      "motivation": "该猜想询问周长矩阵的外幂在阶数严格大于二时，迹是否一律为零。相应的特征多项式系数由这些迹和阶数决定。",
+      "statement": "对每个正整数 $n$，令 $M(n)$ 为如下 $n\\times n$ 矩阵\n$$\nM(n)_{ij}=\n\\begin{cases}\nij & \\text{若 } i<3 \\text{ 或 } j<3,\\\\\n2(i+j)-4 & \\text{若 } i\\ge 3 \\text{ 且 } j\\ge 3,\n\\end{cases}\n\\qquad 1\\le i,j\\le n.\n$$\n\n下式是否对每个整数 $k>2$ 都成立？\n$$\n\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^k M(n)\\right)=0.\n$$",
+      "title": "Spezia 的周长矩阵高阶外幂迹猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-233308-956D-SpeziaPerimeterHigherExteriorTraces",
+  "review_scope": {
+    "boundary_cases": "At sizes one and two all admissible exterior orders exceed the dimension. At every size, an exterior order exceeding the dimension gives an empty basis and zero trace. At an admissible exterior order equal to the dimension the unique basis index gives the full determinant.",
+    "correspondence": {
+      "conclusion": "The trace of the complex compound matrix for each admissible size and order equals zero, exactly the trace of the induced exterior endomorphism.",
+      "correspondence": "For each row and column subset of the specified cardinality, its order embedding enumerates that subset in the chosen finite linear order. Diagonal entries use the same subset and the same enumeration on both sides, so their determinants are the principal minors, invariant under simultaneous reordering. Their sum equals the trace of the induced exterior endomorphism.",
+      "definitions": "The Lean finite indices are shifted by one. Each entry uses the product of the shifted indices when either is less than three, and twice their sum minus four otherwise.",
+      "hypotheses": "The order of the matrix is a positive natural number and the exterior order is a natural number strictly greater than two. Both are universally quantified.",
+      "reviewer": "site-review-uD-DrQl6rgPVaRNcor77RHm62rdOCdSJ0gGWVmPbjvQ",
+      "scope": "The scope is the second conjecture in Spezia’s A330700 Conjectures block. The first item uses the same matrix and asks for an absolute trace of order two to match a scalar sequence.",
+      "source_statement": "The second conjecture in the COMMENTS block of OEIS A330700 asserts zero trace for every exterior order greater than two. The first conjecture gives the matrix definition and considers sizes greater than one. Size one adds the standard empty exterior space case."
+    },
+    "dependencies": "The target imports Mathlib for finite subsets, their ordered embeddings, complex matrices, determinants and trace. The statement places no assumption on rank or factorization.",
+    "domains": "Rows and columns have one-based indices in the source. Lean uses the finite type of indices of the given size and embeds the integer entries into the complex numbers.",
+    "nonvacuity": "For matrix size three and exterior order three, the subset of all three indices exists. In that case the trace condition asserts that the determinant is zero.",
+    "preparer": "site-publication-4e41a76d50d75d4d54e9a29b34875fb23e3ab3cf",
+    "reviewer": "site-review-uD-DrQl6rgPVaRNcor77RHm62rdOCdSJ0gGWVmPbjvQ",
+    "source_sha256": "3bab744e32553698109ebd3a49880107b2a08a454457c346be75ab4148cfc5b0",
+    "target_digest": "0c5bacc2d4eed93c64d58a29e783481742e48ee65ab35d408dd3559f8757b295"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefano Spezia"
+    ],
+    "locator": "OEIS A330700, COMMENTS, second statement in the Conjectures block (unpaginated).",
+    "path": "README.md",
+    "prior_credit": "Stefano Spezia proposed the conjecture in OEIS A330700. The Trureturing project gives a Lean proof in Higher exterior traces of the perimeter matrix.",
+    "revision": "4e41a76d50d75d4d54e9a29b34875fb23e3ab3cf",
+    "sha256": "3bab744e32553698109ebd3a49880107b2a08a454457c346be75ab4148cfc5b0"
+  },
+  "source_digest": "3bab744e32553698109ebd3a49880107b2a08a454457c346be75ab4148cfc5b0",
+  "sources": {
+    "README.md": {
+      "sha256": "3bab744e32553698109ebd3a49880107b2a08a454457c346be75ab4148cfc5b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → ∀ (k : ℕ), 2 < k →\n    let M : Matrix (Fin n) (Fin n) ℂ := fun i j =>\n      if i.val + 1 < 3 ∨ j.val + 1 < 3 then\n        ((i.val : ℂ) + 1) * ((j.val : ℂ) + 1)\n      else\n        2 * (((i.val : ℂ) + 1) + ((j.val : ℂ) + 1)) - 4\n    Matrix.trace\n      (fun S T : {S : Finset (Fin n) // S.card = k} =>\n        letI : LinearOrder (Fin n) := by\n          classical\n          exact linearOrderOfSTO WellOrderingRel\n        @Matrix.det (Fin k) _ _ ℂ _\n          (M.submatrix (fun i => S.1.orderEmbOfFin S.2 i)\n            (fun j => T.1.orderEmbOfFin T.2 j))) = 0\n",
+    "state": "preparing",
+    "target_digest": "0c5bacc2d4eed93c64d58a29e783481742e48ee65ab35d408dd3559f8757b295"
+  },
+  "target_id": "proposition"
+}
