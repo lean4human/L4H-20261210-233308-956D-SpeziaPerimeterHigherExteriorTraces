@@ -24,6 +24,30 @@
           "value": "该猜想检验周长矩阵的特征多项式中与阶数严格大于二的外幂对应的系数是否全部为零。"
         }
       },
+      "review": {
+        "boundary_cases": "At sizes one and two all admissible exterior orders exceed the dimension. At every size, an exterior order exceeding the dimension gives an empty basis and zero trace. At an admissible exterior order equal to the dimension the unique basis index gives the full determinant.",
+        "correspondence": {
+          "conclusion": "The trace of the complex compound matrix for each admissible size and order equals zero, exactly the trace of the induced exterior endomorphism.",
+          "correspondence": "For each row and column subset of the specified cardinality, its order embedding enumerates that subset in the chosen finite linear order. Diagonal entries use the same subset and the same enumeration on both sides, so their determinants are the principal minors, invariant under simultaneous reordering. Their sum equals the trace of the induced exterior endomorphism.",
+          "definitions": "The Lean finite indices are shifted by one. Each entry uses the product of the shifted indices when either is less than three, and twice their sum minus four otherwise.",
+          "hypotheses": "The order of the matrix is a positive natural number and the exterior order is a natural number strictly greater than two. Both are universally quantified.",
+          "reviewer": "site-review-uD-DrQl6rgPVaRNcor77RHm62rdOCdSJ0gGWVmPbjvQ",
+          "scope": "The scope is the second conjecture in Spezia’s A330700 Conjectures block. The first item uses the same matrix and asks for an absolute trace of order two to match a scalar sequence.",
+          "source_statement": "The second conjecture in the COMMENTS block of OEIS A330700 asserts zero trace for every exterior order greater than two. The first conjecture gives the matrix definition and considers sizes greater than one. Size one adds the standard empty exterior space case."
+        },
+        "dependencies": "The target imports Mathlib for finite subsets, their ordered embeddings, complex matrices, determinants and trace. The statement places no assumption on rank or factorization.",
+        "domains": "Rows and columns have one-based indices in the source. Lean uses the finite type of indices of the given size and embeds the integer entries into the complex numbers.",
+        "evidence": {
+          "audit_sha256": "7897743d6d843d84b8eb48dab8d414dcde360367582ce7a15d223f40664a57a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e86c2f0acffc6d5137a401b57a9d182d18cff80b7b28feb8d2170be89a8bd510"
+        },
+        "nonvacuity": "For matrix size three and exterior order three, the subset of all three indices exists. In that case the trace condition asserts that the determinant is zero.",
+        "preparer": "site-publication-4e41a76d50d75d4d54e9a29b34875fb23e3ab3cf",
+        "reviewer": "site-review-uD-DrQl6rgPVaRNcor77RHm62rdOCdSJ0gGWVmPbjvQ",
+        "source_sha256": "3bab744e32553698109ebd3a49880107b2a08a454457c346be75ab4148cfc5b0",
+        "target_digest": "0c5bacc2d4eed93c64d58a29e783481742e48ee65ab35d408dd3559f8757b295"
+      },
       "source": {
         "authors": [
           "Stefano Spezia"
@@ -34,7 +58,7 @@
         "revision": "4e41a76d50d75d4d54e9a29b34875fb23e3ab3cf",
         "sha256": "3bab744e32553698109ebd3a49880107b2a08a454457c346be75ab4148cfc5b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0c5bacc2d4eed93c64d58a29e783481742e48ee65ab35d408dd3559f8757b295"
     }
   }
